@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Cricket Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f0f0;
+    }
+    #game {
+      margin-top: 50px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    #scoreBoard {
+      font-size: 24px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <h1>Simple Cricket Game</h1>
+    <button onclick="playBall(1)">Shot 1</button>
+    <button onclick="playBall(2)">Shot 2</button>
+    <button onclick="playBall(3)">Shot 3</button>
+    <button onclick="playBall(4)">Shot 4</button>
+    <button onclick="playBall(6)">Shot 6</button>
+
+    <div id="scoreBoard">
+      Runs: <span id="runs">0</span> | Wickets: <span id="wickets">0</span> | Balls: <span id="balls">0</span>
+    </div>
+  </div>
+
+  <script>
+    let runs = 0;
+    let wickets = 0;
+    let balls = 0;
+
+    function playBall(playerShot) {
+      const computerBall = Math.floor(Math.random() * 7); // 0-6
+      balls++;
+
+      if (playerShot === computerBall) {
+        wickets++;
+        alert("OUT! Computer guessed your shot: " + computerBall);
+      } else {
+        runs += playerShot;
+      }
+
+      document.getElementById("runs").textContent = runs;
+      document.getElementById("wickets").textContent = wickets;
+      document.getElementById("balls").textContent = balls;
+
+      if (wickets === 3 || balls === 12) {
+        alert("Game Over! Final Score: " + runs + "/" + wickets);
+        resetGame();
+      }
+    }
+
+    function resetGame() {
+      runs = 0;
+      wickets = 0;
+      balls = 0;
+      document.getElementById("runs").textContent = runs;
+      document.getElementById("wickets").textContent = wickets;
+      document.getElementById("balls").textContent = balls;
+    }
+  </script>
+</body>
+</html>
